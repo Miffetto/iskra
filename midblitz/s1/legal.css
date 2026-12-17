@@ -1,0 +1,67 @@
+.document .top,.document footer a{font-size:clamp(14px,1.05vw,17px);font-weight:720}
+.document footer a:hover{color:var(--ruby)}
+.document main{max-width:1180px;padding-top:var(--bar)}
+.doc-title{position:relative;isolation:isolate;padding:clamp(54px,6.8vw,116px) 0 clamp(44px,5vw,86px);border-bottom:1px solid var(--line)}
+.doc-title:after{
+  content:"";position:absolute;inset:1px 0 0 10%;z-index:-1;pointer-events:none;
+  background:linear-gradient(147deg,transparent 58%,#eb804609 66%,#ffd48648 68%,#fecbb780 69%,#fffdfa 70.5%,#fbe7f3aa 72%,#ccbfff38 74%,transparent 79%);
+  mask-image:radial-gradient(ellipse 52% 64% at 70% 55%,black 2%,transparent 90%)
+}
+.doc-title p{color:var(--muted);font-size:clamp(14px,1vw,17px);font-weight:650}
+.doc-title p:before{content:"";display:inline-block;background:var(--ruby);height:2px;width:2em;vertical-align:middle;margin-right:.85em}
+.doc-title h1{font-size:clamp(24px,7.99vw,94px);line-height:1.04;font-weight:800;letter-spacing:-.058em;margin:24px 0 0}
+.doc-grid{display:grid;grid-template-columns:26% minmax(0,760px);justify-content:space-between;align-items:start;gap:6%;padding-block:clamp(36px,4.7vw,80px) clamp(78px,9vw,162px)}
+.doc-grid aside{position:sticky;top:calc(var(--bar) + 32px);max-width:290px;font-size:clamp(14px,1.22vw,17px);font-weight:680;letter-spacing:-.028em}
+.doc-grid ol{counter-reset:doc}
+.doc-grid li{border-bottom:1px solid var(--line);counter-increment:doc}
+.doc-grid li a{display:flex;padding:14px 0;align-items:baseline;gap:14px}
+.doc-grid li a:before{content:counter(doc,decimal-leading-zero);color:var(--ruby);font-size:.83em;font-variant-numeric:tabular-nums}
+.doc-grid li:first-child a{padding-top:5px}
+.doc-grid aside a:hover,.doc-grid aside a:focus-visible{color:var(--ruby)}
+.other-doc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:22px;color:var(--muted)}
+.other-doc span{font-size:1.25em;line-height:1;color:var(--ruby)}
+.doc-copy{min-width:0}
+.doc-copy section{scroll-margin-top:32px}
+.doc-copy section+section{padding-top:clamp(28px,3vw,52px);margin-top:clamp(36px,3.8vw,64px);border-top:1px solid var(--line)}
+.doc-copy h2{font-size:clamp(27px,2.7vw,44px);letter-spacing:-.048em;line-height:1.12}
+.doc-copy p{font-size:clamp(16px,1.26vw,19px);color:#403d3a;line-height:1.68;margin-top:1em;letter-spacing:-.012em}
+.doc-copy strong{font-weight:780;color:var(--ink)}
+.doc-copy a{color:var(--ruby);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#b1121a55}
+.doc-copy a:hover,.doc-copy a:focus-visible{text-decoration-color:currentColor}
+.clear-settings{margin-top:24px}
+.clear-settings button{border:1px solid #13080855;padding:12px 20px;border-radius:48px;min-height:44px;font-size:15px;letter-spacing:-.02em;font-weight:720}
+.clear-settings button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.clear-settings p{font-size:15px;font-weight:650}
+.clear-settings p:empty{margin:0}
+@media(min-width:861px) and (max-height:520px){.doc-grid aside{position:static}}
+@media(max-width:860px){
+ .doc-grid{display:block}
+ .doc-grid aside{display:none}
+ .doc-copy section{scroll-margin-top:20px}
+ .doc-copy h2{font-size:clamp(24px,5vw,34px)}
+ .doc-title h1{margin-top:18px}
+ .doc-title:after{inset:0 0 0 25%}
+ .document footer .wrap{gap:10px;min-height:96px}
+ .document footer a:not(.top){flex:1}
+}
+@media(max-width:420px){
+ .document .top{font-size:13px;gap:6px}
+ .document footer a:not(.top){font-size:13px}
+ .doc-copy p{line-height:1.6}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .doc-title:after{animation:light-in 1.15s var(--ease) both}
+ @keyframes light-in{from{opacity:0;transform:translateX(-8%)}}
+}
+@media print{
+ .doc-grid aside,.clear-settings,.document .skip,.doc-title:after{display:none}
+ .document main,.doc-title,.doc-grid{width:100%;margin:0;padding:0;display:block}
+ .doc-title{padding-bottom:10pt;margin-bottom:12pt}
+ .doc-title h1{font:bold 20pt/1.1 Arial;letter-spacing:normal;margin-top:5pt}
+ .doc-title br{display:none}
+ .doc-copy h2{font:bold 14pt Arial;letter-spacing:normal;break-after:avoid}
+ .doc-copy section+section{padding-top:10pt;margin-top:12pt}
+ .doc-copy p,.doc-copy a,.doc-copy strong{font-size:10pt;line-height:1.45;letter-spacing:normal}
+ .doc-copy p{margin-top:6pt;orphans:3;widows:3}
+ .doc-copy strong{font-weight:bold}
+}

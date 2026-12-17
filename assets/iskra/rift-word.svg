@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96" fill="#fff" role="img" aria-label="RIFT">
+  <path fill-rule="evenodd" d="M0 96V0h40C61 0 73.5 10 73.5 31.7c0 13.9-5.3 23.3-15.5 28l16.6 36.3H54L39.2 63.8H18.4V96ZM18.4 46.7h20.2c10.8 0 16.3-4.8 16.3-15 0-10-5.5-14.6-16.3-14.6H18.4Z"/>
+  <path d="M81 0h18.4v96H81Z"/>
+  <path d="M109 96V0h131v17.6h-30V96h-18.4V17.6h-64.2V39h32.3v17.6h-32.3V96Z"/>
+</svg>
